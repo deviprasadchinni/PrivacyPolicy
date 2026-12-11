@@ -1,153 +1,204 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Donations List</title>
-    <!-- Tailwind CSS for modern styling -->
-    <script src="https://cdn.tailwindcss.com"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Privacy Policy - Tambola Caller Pro</title>
+
+<style>
+body {
+    font-family: Arial, sans-serif;
+    line-height: 1.7;
+    max-width: 900px;
+    margin: auto;
+    padding: 24px;
+    color: #333;
+}
+
+h1 {
+    color: #1976D2;
+}
+
+h2 {
+    color: #444;
+    margin-top: 30px;
+}
+
+.updated {
+    color: #666;
+    font-size: 14px;
+}
+
+.section {
+    margin-bottom: 20px;
+}
+
+.footer {
+    margin-top: 40px;
+    padding-top: 20px;
+    border-top: 1px solid #ddd;
+    color: #666;
+}
+</style>
 </head>
-<body class="bg-gray-50 text-gray-800 font-sans antialiased p-4 sm:p-8">
 
-    <div class="max-w-4xl mx-auto bg-white rounded-xl shadow-md overflow-hidden border border-gray-100 p-6 sm:p-8">
-        <!-- Header Section -->
-        <div class="mb-6 text-center sm:text-left">
-            <h1 class="text-2xl sm:text-3xl font-bold text-gray-900">గౌరీ పరమేశ్వరుల నూతన ఆలయ నిర్మాణం Donations</h1>
-            <p class="text-gray-500 mt-1">వాడ్రాపల్లి గ్రామం, మునగపాక మండలం, అనకాపల్లి జిల్లా</p>
-        </div>
+<body>
 
-        <!-- Search Box -->
-        <div class="relative mb-6">
-            <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
-                <svg class="h-5 w-5 text-gray-400" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
-                </svg>
-            </div>
-            <input type="text" id="searchInput" onkeyup="filterTable()" placeholder="Search by name or location..." class="block w-full pl-10 pr-3 py-3 border border-gray-300 rounded-lg bg-gray-50 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 text-sm sm:text-base transition">
-        </div>
+<h1>Privacy Policy</h1>
 
-        <!-- Table Container for Horizontal Scrolling on Mobile -->
-        <div class="overflow-x-auto rounded-lg border border-gray-200">
-            <table class="min-w-full divide-y divide-gray-200 text-left text-sm" id="donationTable">
-                <thead class="bg-gray-100 text-xs font-semibold text-gray-700 uppercase tracking-wider">
-                    <tr>
-                        <th scope="col" class="px-6 py-4">Name</th>
-                        <th scope="col" class="px-6 py-4">Location</th>
-                        <th scope="col" class="px-6 py-4 text-right">Amount</th>
-                    </tr>
-                </thead>
-                <tbody class="divide-y divide-gray-200 bg-white" id="tableBody">
-                    <!-- Loading State -->
-                    <tr id="loadingRow">
-                        <td colspan="3" class="px-6 py-10 text-center text-gray-500 font-medium">
-                            <svg class="animate-spin h-5 w-5 mx-auto mb-2 text-blue-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
-                                <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
-                                <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
-                            </svg>
-                            Loading donation data...
-                        </td>
-                    </tr>
-                </tbody>
-            </table>
-        </div>
-    </div>
+<p class="updated">
+Last Updated: December 11, 2026
+</p>
 
-    <script>
-        // REPLACE THIS URL with your actual Google Sheets published CSV URL
-        const csvUrl = 'YOUR_GOOGLE_SHEETS_PUBLISHED_CSV_URL_HERE';
+<div class="section">
+<p>
+Thank you for using <strong>Tambola Caller Pro</strong>.
+This Privacy Policy explains how the application collects, uses, and protects information when you use the app.
+</p>
+</div>
 
-        async function fetchDonations() {
-            try {
-                const response = await fetch(csvUrl);
-                const data = await response.text();
-                
-                // Parse CSV rows cleanly
-                const rows = data.split('\n').map(row => {
-                    // Match commas but ignore commas inside quotes
-                    return row.split(/,(?=(?:(?:[^"]*"){2})*[^"]*$)/).map(cell => cell.replace(/^"|"$/g, '').trim());
-                });
+<h2>Information We Collect</h2>
 
-                const tableBody = document.getElementById('tableBody');
-                tableBody.innerHTML = ''; // Clear loading row
+<div class="section">
+<p>
+Tambola Caller Pro does not require user registration and does not collect personal information such as:
+</p>
 
-                // Skip header row (index 0) and loop through data
-                for (let i = 1; i < rows.length; i++) {
-                    if (rows[i].length < 3 || !rows[i][0]) continue; // Skip empty rows
+<ul>
+<li>Name</li>
+<li>Email address</li>
+<li>Phone number</li>
+<li>Address</li>
+<li>Government identification information</li>
+<li>Payment information</li>
+</ul>
+</div>
 
-                    const name = rows[i][0];
-                    const location = rows[i][1];
-                    const amount = rows[i][2];
+<h2>Game Data</h2>
 
-                    const tr = document.createElement('tr');
-                    tr.className = 'hover:bg-gray-50 transition';
-                    tr.innerHTML = `
-                        <td class="px-6 py-4 font-semibold text-gray-900">${name}</td>
-                        <td class="px-6 py-4 text-gray-600">${location}</td>
-                        <td class="px-6 py-4 text-right font-mono font-bold text-green-600">${amount}</td>
-                    `;
-                    tableBody.appendChild(tr);
-                }
-            } catch (error) {
-                console.error('Error fetching sheet data:', error);
-                document.getElementById('tableBody').innerHTML = `
-                    <tr>
-                        <td colspan="3" class="px-6 py-10 text-center text-red-500 font-medium">
-                            Failed to load donation data. Please check your CSV URL.
-                        </td>
-                    </tr>
-                `;
-            }
-        }
+<div class="section">
+<p>
+Tambola Caller Pro stores game-related information locally on your device to provide application functionality.
+This may include:
+</p>
 
-        function filterTable() {
-            const input = document.getElementById('searchInput');
-            const filter = input.value.toLowerCase();
-            const table = document.getElementById('donationTable');
-            const tr = table.getElementsByTagName('tr');
+<ul>
+<li>Called numbers</li>
+<li>Winner information entered by the user</li>
+<li>Application settings</li>
+<li>Voice and audio preferences</li>
+<li>Saved game state</li>
+</ul>
 
-            // Loop through all table rows (skipping header row)
-            for (let i = 1; i < tr.length; i++) {
-                // Ignore the loading or error rows if present
-                if (tr[i].id === 'loadingRow') continue;
+<p>
+This information remains on your device and is not transmitted to our servers.
+</p>
+</div>
 
-                const tdName = tr[i].getElementsByTagName('td')[0];
-                const tdLocation = tr[i].getElementsByTagName('td')[1];
-                
-                if (tdName || tdLocation) {
-                    const nameText = tdName.textContent || tdName.innerText;
-                    const locationText = tdLocation.textContent || tdLocation.innerText;
-                    
-                    if (nameText.toLowerCase().indexOf(filter) > -1 || locationText.toLowerCase().indexOf(filter) > -1) {
-                        tr[i].style.display = "";
-                    } else {
-                        tr[i].style.display = "none";
-                    }
-                }
-            }
-        }
+<h2>Advertising</h2>
 
-        // Run on page load
-        if(csvUrl.includes('YOUR_GOOGLE_SHEETS')) {
-            // Placeholder template demo data if they haven't replaced the URL yet
-            setTimeout(() => {
-                const demoData = [
-                    ["కాండ్రేగుల నాయుడు గారు", "అనకాపల్లి", "200000"],
-                    ["కాండ్రేగుల నాయుడు గారు", "అనకాపల్లి", "200000"],
-                    ["కాండ్రేగుల నాయుడు గారు", "అనకాపల్లి", "200000"],
-                    ["కాండ్రేగుల నాయుడు గారు", "అనకాపల్లి", "200000"],
-                ];
-                const tableBody = document.getElementById('tableBody');
-                tableBody.innerHTML = '';
-                demoData.forEach(row => {
-                    const tr = document.createElement('tr');
-                    tr.className = 'hover:bg-gray-50 transition';
-                    tr.innerHTML = `<td class="px-6 py-4 font-semibold text-gray-900">${row[0]}</td><td class="px-6 py-4 text-gray-600">${row[1]}</td><td class="px-6 py-4 text-right font-mono font-bold text-green-600">${row[2]}</td>`;
-                    tableBody.appendChild(tr);
-                });
-            }, 1000);
-        } else {
-            fetchDonations();
-        }
-    </script>
+<div class="section">
+<p>
+Tambola Caller Pro may display advertisements provided by Google AdMob.
+AdMob may collect and process certain information in accordance with Google's Privacy Policy to provide and improve advertising services.
+</p>
+
+<p>
+For more information about how Google uses data, please visit:
+</p>
+
+<p>
+<a href="https://policies.google.com/privacy" target="_blank">
+https://policies.google.com/privacy
+</a>
+</p>
+</div>
+
+<h2>Analytics</h2>
+
+<div class="section">
+<p>
+Tambola Caller Pro does not use analytics services to track individual users.
+If analytics services are added in future versions, this Privacy Policy will be updated accordingly.
+</p>
+</div>
+
+<h2>Data Sharing</h2>
+
+<div class="section">
+<p>
+We do not sell, trade, or transfer your personal information to third parties.
+</p>
+
+<p>
+Information generated through exports, reports, PDF files, CSV files, and sharing features is created locally on your device and is shared only when you explicitly choose to do so.
+</p>
+</div>
+
+<h2>Children's Privacy</h2>
+
+<div class="section">
+<p>
+Tambola Caller Pro is not directed toward children under the age of 13.
+The application does not knowingly collect personal information from children.
+</p>
+</div>
+
+<h2>Data Security</h2>
+
+<div class="section">
+<p>
+Reasonable measures are taken to maintain the security of locally stored data.
+However, no method of electronic storage can be guaranteed to be completely secure.
+</p>
+</div>
+
+<h2>Third-Party Services</h2>
+
+<div class="section">
+<p>
+Tambola Caller Pro may use third-party services including:
+</p>
+
+<ul>
+<li>Google AdMob</li>
+<li>Google Play Services</li>
+<li>Android Operating System Services</li>
+</ul>
+
+<p>
+These services may collect and process information according to their own privacy policies.
+</p>
+</div>
+
+<h2>Changes to This Privacy Policy</h2>
+
+<div class="section">
+<p>
+This Privacy Policy may be updated from time to time.
+Any changes will be reflected on this page along with the updated revision date.
+</p>
+</div>
+
+<h2>Contact Us</h2>
+
+<div class="section">
+<p>
+If you have any questions about this Privacy Policy, please contact:
+</p>
+
+<p>
+<strong>Essential Utilities</strong><br>
+Email: support@essentialutilities.app
+</p>
+</div>
+
+<div class="footer">
+<p>
+© 2026 Essential Utilities. All rights reserved.
+</p>
+</div>
+
 </body>
 </html>
